@@ -115,6 +115,7 @@ export const ResultsModal: React.FC<ResultsModalProps> = ({
               </p>
             </div>
             <button
+              type="button"
               onClick={onOpenBooking}
               className="px-5 py-3 bg-[#E10600] hover:bg-[#b80500] text-white font-telemetry text-xs font-bold uppercase tracking-wider rounded flex items-center justify-center gap-2 cursor-pointer shrink-0 transition-colors"
             >
@@ -126,6 +127,7 @@ export const ResultsModal: React.FC<ResultsModalProps> = ({
           {/* Actions */}
           <div className="flex flex-wrap items-center justify-end gap-3 pt-1">
             <button
+              type="button"
               onClick={onMainMenu}
               className="px-4 py-2.5 bg-[#191b25] hover:bg-[#232635] border border-white/15 text-neutral-200 font-telemetry text-xs font-bold uppercase tracking-wider rounded flex items-center gap-1.5 cursor-pointer"
             >
@@ -133,6 +135,7 @@ export const ResultsModal: React.FC<ResultsModalProps> = ({
               <span>Main Menu</span>
             </button>
             <button
+              type="button"
               onClick={onRaceAgain}
               className="px-5 py-2.5 bg-white hover:bg-neutral-200 text-[#0B0B0F] font-telemetry text-xs font-bold uppercase tracking-wider rounded flex items-center gap-1.5 cursor-pointer"
             >

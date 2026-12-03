@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import confetti from 'canvas-confetti';
 import { KartCategory, RaceBooking } from '../../types';
 import { KARTS_DATA } from '../../data/initialData';
@@ -18,6 +18,10 @@ export const RaceBookingModal: React.FC<RaceBookingModalProps> = ({
 }) => {
   const [step, setStep] = useState<number>(1);
   const [selectedKart, setSelectedKart] = useState<KartCategory>(preselectedKart);
+
+  useEffect(() => {
+    setSelectedKart(preselectedKart);
+  }, [preselectedKart]);
   const [selectedPackage, setSelectedPackage] = useState<string>('Standard Sprint (6 Laps)');
   const [date, setDate] = useState<string>('2026-12-05');
   const [timeSlot, setTimeSlot] = useState<string>('04:30 PM');
@@ -102,7 +106,7 @@ export const RaceBookingModal: React.FC<RaceBookingModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center bg-black/80 p-3 sm:p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-[120] flex items-start sm:items-center justify-center bg-black/80 p-3 sm:p-4 overflow-y-auto">
       <div className="bg-white text-[#15151E] f1-card-frame max-w-2xl w-full p-5 sm:p-8 shadow-2xl relative my-4 sm:my-8">
         {/* Close Button */}
         <button

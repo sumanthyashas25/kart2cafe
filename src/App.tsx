@@ -147,6 +147,13 @@ export default function App() {
     setBookingModalOpen(true);
   };
 
+  const handleOpenBooking = (kartId?: KartCategory) => {
+    if (kartId) {
+      setPreselectedKart(kartId);
+    }
+    setBookingModalOpen(true);
+  };
+
   if (currentRoute.startsWith('/admin')) {
     return (
       <Suspense fallback={<div className="min-h-screen bg-[#0B0B0F] text-white flex items-center justify-center font-telemetry text-xs uppercase tracking-widest">Loading Race Control Admin...</div>}>
@@ -193,7 +200,7 @@ export default function App() {
 
         {/* 2. Directly Below Hero: Lightweight 3D Kart Preview + On-Demand Simulator */}
         <KartSimulatorLauncher
-          onOpenBooking={() => setBookingModalOpen(true)}
+          onOpenBooking={handleOpenBooking}
           autoLaunch={currentRoute === '/race-game'}
         />
 

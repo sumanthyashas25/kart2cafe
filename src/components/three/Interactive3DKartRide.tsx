@@ -57,7 +57,7 @@ import { ResultsModal } from './ui/ResultsModal';
 import { DevPerfPanel, PerfMetricsSnapshot } from './ui/DevPerfPanel';
 
 interface Interactive3DKartRideProps {
-  onOpenBooking: () => void;
+  onOpenBooking: (kartId?: KartCategory) => void;
   onExitGame?: () => void;
 }
 
@@ -1642,6 +1642,21 @@ export const Interactive3DKartRide: React.FC<Interactive3DKartRideProps> = ({
     setScreenState('menu');
   };
 
+  const handleBookRealTrack = useCallback(
+    async (kartId?: KartCategory) => {
+      if (document.fullscreenElement) {
+        try {
+          await document.exitFullscreen();
+        } catch {
+          // ignore
+        }
+      }
+      setIsFullscreen(false);
+      onOpenBooking(kartId);
+    },
+    [onOpenBooking]
+  );
+
   const inTrackPlay =
     screenState === 'grid' ||
     screenState === 'countdown' ||
@@ -1649,6 +1664,11 @@ export const Interactive3DKartRide: React.FC<Interactive3DKartRideProps> = ({
     screenState === 'paused' ||
     screenState === 'results' ||
     screenState === 'finished';
+
+  const isActiveDriving =
+    screenState === 'grid' ||
+    screenState === 'countdown' ||
+    screenState === 'racing';
 
   return (
     <section
@@ -1680,7 +1700,8 @@ export const Interactive3DKartRide: React.FC<Interactive3DKartRideProps> = ({
                 <span>{isFullscreen ? 'Exit Full Screen' : 'Full Screen'}</span>
               </button>
               <button
-                onClick={onOpenBooking}
+                type="button"
+                onClick={() => void handleBookRealTrack(selectedKart)}
                 className="px-3.5 py-2 bg-[#E10600] hover:bg-[#b80500] text-white font-bold uppercase tracking-wider rounded transition-colors cursor-pointer flex items-center gap-1.5"
               >
                 <Flag className="w-3.5 h-3.5" />
@@ -1694,7 +1715,7 @@ export const Interactive3DKartRide: React.FC<Interactive3DKartRideProps> = ({
       {/* 3D WebGL Viewport Container */}
       <div
         ref={wrapperRef}
-        style={{ touchAction: inTrackPlay ? 'none' : 'auto' }}
+        style={{ touchAction: isActiveDriving ? 'none' : 'auto' }}
         className={
           isFullscreen
             ? 'fixed inset-0 z-50 w-screen h-dvh bg-[#0B0B0F]'
@@ -1882,7 +1903,9 @@ export const Interactive3DKartRide: React.FC<Interactive3DKartRideProps> = ({
               void launchTrackSession(setupMode);
             }}
             onMainMenu={handleReturnMainMenu}
-            onOpenBooking={onOpenBooking}
+            onOpenBooking={() => {
+              void handleBookRealTrack(raceResult.kartId);
+            }}
           />
         )}
       </div>

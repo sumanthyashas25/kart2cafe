@@ -1,5 +1,6 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { Flag, Gamepad2, Gauge, Play, Sparkles, Timer, Trophy } from 'lucide-react';
+import { KartCategory } from '../../types';
 
 const LazyInteractive3DKartRide = lazy(() =>
   import('./Interactive3DKartRide').then((mod) => ({
@@ -8,7 +9,7 @@ const LazyInteractive3DKartRide = lazy(() =>
 );
 
 interface KartSimulatorLauncherProps {
-  onOpenBooking: () => void;
+  onOpenBooking: (kartId?: KartCategory) => void;
   autoLaunch?: boolean;
 }
 
@@ -101,7 +102,8 @@ export const KartSimulatorLauncher: React.FC<KartSimulatorLauncherProps> = ({
               <span>Start 3D Game</span>
             </button>
             <button
-              onClick={onOpenBooking}
+              type="button"
+              onClick={() => onOpenBooking()}
               className="px-3.5 py-2 bg-[#E10600] hover:bg-[#b80500] text-white font-bold uppercase tracking-wider rounded transition-colors cursor-pointer flex items-center gap-1.5"
             >
               <Flag className="w-3.5 h-3.5" />
