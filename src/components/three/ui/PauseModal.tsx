@@ -41,12 +41,12 @@ export const PauseModal: React.FC<PauseModalProps> = ({
 
   return (
     <div
-      className="absolute inset-0 z-30 flex items-center justify-center p-4 sm:p-8"
+      className="absolute inset-0 z-30 flex items-center justify-center p-3 sm:p-8 overflow-y-auto"
       style={{ backgroundColor: 'rgba(8, 9, 13, 0.90)' }}
     >
-      <div className="w-full max-w-2xl bg-[#12131a] border border-white/15 rounded overflow-hidden shadow-2xl">
+      <div className="w-full max-w-2xl bg-[#12131a] border border-white/15 rounded overflow-hidden shadow-2xl my-auto">
         {/* Header */}
-        <div className="px-6 py-4 bg-[#171923] border-b border-white/10 flex items-center justify-between">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#171923] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
           <div>
             <span className="font-telemetry text-[10px] font-bold uppercase tracking-[0.22em] text-[#E10600] block">
               SESSION PAUSED
@@ -215,7 +215,7 @@ export const PauseModal: React.FC<PauseModalProps> = ({
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 pt-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 <button
                   onClick={() =>
                     onUpdateSettings({
@@ -249,7 +249,7 @@ export const PauseModal: React.FC<PauseModalProps> = ({
           )}
 
           {tab === 'controls' && (
-            <div className="grid grid-cols-2 gap-2.5 font-telemetry text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 font-telemetry text-xs">
               {(
                 [
                   ['Throttle', settings.controls.accelerate],

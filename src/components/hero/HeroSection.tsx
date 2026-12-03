@@ -22,10 +22,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   const [preferStaticHero, setPreferStaticHero] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
-    const isNarrow = window.innerWidth < 768;
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     const conn = (navigator as unknown as { connection?: { saveData?: boolean } }).connection;
-    return isNarrow || Boolean(reducedMotion) || Boolean(conn?.saveData);
+    return Boolean(reducedMotion) || Boolean(conn?.saveData);
   });
   const [isPlaying, setIsPlaying] = useState(!preferStaticHero);
   const [isMuted, setIsMuted] = useState(false); // Sound ON by default
@@ -290,17 +289,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <section
       ref={sectionRef}
       id="hero"
-      className="relative w-full h-[calc(100vh-108px)] min-h-[540px] bg-[#0B0B0F] text-white overflow-hidden flex flex-col justify-end border-b border-white/10"
+      className="relative w-full bg-[#0B0B0F] text-white overflow-hidden flex flex-col border-b border-white/10"
     >
-      {/* Layer 1: Full-Bleed Hardware-Accelerated H.264 Video (Desktop) or Static Poster (Mobile / Save-Data) */}
-      <div className="absolute inset-0 z-0 overflow-hidden bg-[#0B0B0F]">
+      {/* Full-Format Uncropped Cinema Video Frame (1280×536 widescreen preserved on desktop & mobile) */}
+      <div className="relative w-full bg-[#0B0B0F] overflow-hidden aspect-[1280/536] max-h-[calc(100dvh-185px)] flex items-center justify-center">
         {preferStaticHero ? (
           <img
             src="/assets/aistudio/hero_poster.jpg"
             alt="Kart 2 Café F1 Cinematic Track Action"
             fetchPriority="high"
             decoding="async"
-            className="absolute inset-0 w-full h-full object-cover"
+            className="w-full h-full object-contain block"
           />
         ) : (
           <video
@@ -314,7 +313,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             onPlay={() => setIsPlaying(true)}
             onPause={() => setIsPlaying(false)}
             style={{ transform: 'translate3d(0, 0, 0)' }}
-            className="absolute inset-0 w-full h-full object-cover will-change-transform"
+            className="w-full h-full object-contain block will-change-transform"
           >
             <source
               src="/assets/aistudio/F1-UNREAL-ENGINE-SnapYT.App__1__ed746a7f.mp4"
@@ -323,16 +322,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </video>
         )}
 
-        {/* Subtle Top/Bottom Edge Vignette for Seamless Broadcast Transition */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0B0B0F]/35 via-transparent to-[#0B0B0F]/85" />
-      </div>
+        {/* Subtle Top/Bottom Edge Gradient without cropping edges */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0B0B0F]/25 via-transparent to-[#0B0B0F]/55" />
 
-      {/* Layer 2: Minimal Top-Right Cinema Playback & Audio Controls */}
-      <div className="relative z-20 max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-10 pt-5 mb-auto flex items-center justify-end font-telemetry text-xs uppercase tracking-widest">
-        <div className="flex items-center gap-2">
+        {/* Minimal Top-Right Cinema Playback & Audio Controls */}
+        <div className="absolute top-2.5 right-2.5 sm:top-4 sm:right-6 lg:right-10 z-20 flex items-center gap-1.5 sm:gap-2 font-telemetry text-[10px] sm:text-xs uppercase tracking-widest">
           <button
             onClick={handleTogglePlay}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-black/55 hover:bg-black/85 border border-white/15 rounded text-neutral-200 hover:text-white transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-1.5 bg-black/65 hover:bg-black/90 border border-white/20 rounded text-neutral-100 hover:text-white transition-colors cursor-pointer"
             aria-label={isPlaying && !preferStaticHero ? 'Pause hero video' : 'Play hero video'}
           >
             {isPlaying && !preferStaticHero ? (
@@ -348,10 +345,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           {!preferStaticHero && (
             <button
               onClick={handleToggleSound}
-              className={`flex items-center gap-1.5 px-3 py-1.5 border rounded transition-colors cursor-pointer ${
+              className={`flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-1.5 border rounded transition-colors cursor-pointer ${
                 needsAudioUnlock
                   ? 'bg-[#E10600] hover:bg-[#b80500] border-[#E10600] text-white'
-                  : 'bg-black/55 hover:bg-black/85 border-white/15 text-neutral-200 hover:text-white'
+                  : 'bg-black/65 hover:bg-black/90 border-white/20 text-neutral-100 hover:text-white'
               }`}
               aria-label={isMuted ? 'Unmute video audio' : 'Mute video audio'}
             >
@@ -360,7 +357,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               ) : (
                 <Volume2 className="w-3.5 h-3.5 text-[#E10600]" />
               )}
-              <span className="hidden sm:inline">
+              <span className={needsAudioUnlock ? 'inline' : 'hidden sm:inline'}>
                 {needsAudioUnlock ? 'TAP FOR SOUND' : isMuted ? 'SOUND OFF' : 'SOUND ON'}
               </span>
             </button>
@@ -368,32 +365,32 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
       </div>
 
-      {/* Layer 3: Sleek Bottom F1 Broadcast Telemetry & Action Strip */}
-      <div className="relative z-20 bg-[#15151E]/90 border-t border-white/10">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-3.5 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 w-full md:w-auto font-telemetry text-xs">
+      {/* Sleek Bottom F1 Broadcast Telemetry & Action Strip */}
+      <div className="relative z-20 bg-[#15151E] border-t border-white/10">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-3.5 sm:py-4 flex flex-col md:flex-row items-center justify-between gap-3.5 sm:gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-2.5 sm:gap-6 w-full md:w-auto font-telemetry text-xs">
             <div>
               <span className="text-neutral-400 uppercase block text-[10px]">Circuit Distance</span>
-              <span className="text-base font-bold text-white">Up to 500 Metres</span>
+              <span className="text-sm sm:text-base font-bold text-white">Up to 500 Metres</span>
             </div>
             <div>
               <span className="text-neutral-400 uppercase block text-[10px]">Kart Power</span>
-              <span className="text-base font-bold text-[#E10600]">6 &amp; 7 BHP Fleet</span>
+              <span className="text-sm sm:text-base font-bold text-[#E10600]">6 &amp; 7 BHP Fleet</span>
             </div>
             <div>
               <span className="text-neutral-400 uppercase block text-[10px]">Sprint Format</span>
-              <span className="text-base font-bold text-white">~5–6 Laps / Run</span>
+              <span className="text-sm sm:text-base font-bold text-white">~5–6 Laps / Run</span>
             </div>
             <div>
               <span className="text-neutral-400 uppercase block text-[10px]">Open Daily</span>
-              <span className="text-base font-bold text-white">11:00 AM – 10:00 PM</span>
+              <span className="text-sm sm:text-base font-bold text-white">11:00 AM – 10:00 PM</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 w-full md:w-auto justify-between md:justify-end shrink-0">
+          <div className="flex flex-wrap items-center gap-3 w-full md:w-auto justify-between md:justify-end shrink-0 pt-1 md:pt-0 border-t border-white/10 md:border-t-0">
             <button
               onClick={onOpenBooking}
-              className="px-5 py-2.5 bg-[#E10600] hover:bg-[#B00000] text-white font-bold text-xs tracking-wider uppercase rounded transition-colors flex items-center gap-2 cursor-pointer"
+              className="px-4 sm:px-5 py-2.5 bg-[#E10600] hover:bg-[#B00000] text-white font-bold text-xs tracking-wider uppercase rounded transition-colors flex items-center gap-2 cursor-pointer"
             >
               <Flag className="w-3.5 h-3.5 fill-white" />
               <span>BOOK YOUR RACE</span>
@@ -401,7 +398,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
             <button
               onClick={onExplore3D}
-              className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neutral-300 hover:text-white transition-colors cursor-pointer shrink-0"
+              className="flex items-center gap-1.5 sm:gap-2 text-xs font-bold uppercase tracking-wider text-neutral-300 hover:text-white transition-colors cursor-pointer shrink-0"
             >
               <span>3D Interactive Ride</span>
               <ChevronDown className="w-4 h-4 text-[#E10600] animate-bounce" />

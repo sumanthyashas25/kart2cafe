@@ -177,7 +177,7 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Mobile Full Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#15151E] text-white border-b border-white/15 px-4 pt-4 pb-6 shadow-2xl">
+        <div className="lg:hidden bg-[#15151E] text-white border-b border-white/15 px-4 pt-4 pb-6 shadow-2xl max-h-[calc(100dvh-108px)] overflow-y-auto">
           <div className="flex flex-col divide-y divide-white/10 font-bold text-base tracking-wide">
             <button
               onClick={() => handleLinkClick('/', 'hero')}

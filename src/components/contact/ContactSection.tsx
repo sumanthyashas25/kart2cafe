@@ -123,7 +123,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenBooking })
               </div>
             </div>
 
-            <div className="bg-[#E10600] text-white p-6 rounded-tr-2xl flex items-center justify-between shadow-xl">
+            <div className="bg-[#E10600] text-white p-6 rounded-tr-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
               <div>
                 <span className="font-telemetry text-xs uppercase font-bold block text-white/80">
                   READY TO RACE?
@@ -134,7 +134,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenBooking })
               </div>
               <button
                 onClick={onOpenBooking}
-                className="px-5 py-3 bg-[#0B0B0F] hover:bg-black text-white font-bold uppercase tracking-wider text-xs rounded shadow transition-all cursor-pointer"
+                className="w-full sm:w-auto px-5 py-3 bg-[#0B0B0F] hover:bg-black text-white font-bold uppercase tracking-wider text-xs rounded shadow transition-all cursor-pointer shrink-0"
               >
                 BOOK NOW
               </button>

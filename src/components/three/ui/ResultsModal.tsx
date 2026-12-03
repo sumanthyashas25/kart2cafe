@@ -19,12 +19,12 @@ export const ResultsModal: React.FC<ResultsModalProps> = ({
 
   return (
     <div
-      className="absolute inset-0 z-30 flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+      className="absolute inset-0 z-30 flex items-start sm:items-center justify-center p-3 sm:p-6 overflow-y-auto"
       style={{ backgroundColor: 'rgba(8, 9, 13, 0.92)' }}
     >
       <div className="w-full max-w-3xl bg-[#11131a] border border-white/15 rounded overflow-hidden shadow-2xl my-auto">
         {/* Top Banner */}
-        <div className="px-6 py-5 bg-[#171923] border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="px-4 sm:px-6 py-4 sm:py-5 bg-[#171923] border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 bg-[#E10600] rounded flex items-center justify-center shrink-0">
               <Trophy className="w-6 h-6 text-white" />

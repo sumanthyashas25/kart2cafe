@@ -56,14 +56,14 @@ export const TrackVisualization: React.FC<TrackVisualizationProps> = ({
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Circuit Map Container */}
-          <div className="lg:col-span-8 bg-[#0B0B0F] f1-card-frame p-6 flex flex-col justify-between min-h-[480px]">
-            <div className="flex items-center justify-between text-xs font-telemetry">
-              <div className="flex items-center gap-2">
+          <div className="lg:col-span-8 bg-[#0B0B0F] f1-card-frame p-4 sm:p-6 flex flex-col justify-between min-h-[320px] sm:min-h-[480px]">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-telemetry">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#E10600]" />
                 <span className="font-bold uppercase tracking-wider text-white">
                   500M TRACK OVERVIEW
                 </span>
-                <span className="text-neutral-500">(Illustrative Circuit Visualization)</span>
+                <span className="text-neutral-500 hidden sm:inline">(Illustrative Circuit Visualization)</span>
               </div>
 
               <div className="flex items-center gap-1.5 bg-[#15151E] p-1 rounded border border-white/15">

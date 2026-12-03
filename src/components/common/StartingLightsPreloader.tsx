@@ -119,9 +119,9 @@ export const StartingLightsPreloader: React.FC<StartingLightsPreloaderProps> = (
           e.stopPropagation();
           handleUserUnlock();
         }}
-        className="absolute top-6 right-6 z-20 flex items-center gap-2 px-3.5 py-2 text-xs font-telemetry font-bold tracking-wider text-white bg-[#15151E] hover:bg-[#E10600] uppercase border border-white/20 hover:border-[#E10600] rounded transition-colors cursor-pointer"
+        className="absolute top-3.5 right-3.5 sm:top-6 sm:right-6 z-20 flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2 text-[11px] sm:text-xs font-telemetry font-bold tracking-wider text-white bg-[#15151E] hover:bg-[#E10600] uppercase border border-white/20 hover:border-[#E10600] rounded transition-colors cursor-pointer"
       >
-        <Volume2 className="w-3.5 h-3.5 text-[#E10600] group-hover:text-white" />
+        <Volume2 className="w-3.5 h-3.5 text-[#E10600]" />
         <span>Skip &amp; Enable Sound</span>
         <FastForward className="w-3.5 h-3.5" />
       </button>

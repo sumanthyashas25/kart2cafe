@@ -102,8 +102,8 @@ export const DigitalMenu: React.FC<DigitalMenuProps> = ({ onReserveTable }) => {
             ))}
           </div>
 
-          <div className="flex items-center gap-4 w-full md:w-auto justify-end">
-            <label className="flex items-center gap-2 text-xs font-telemetry cursor-pointer select-none text-neutral-300">
+          <div className="flex flex-wrap items-center gap-3 w-full md:w-auto justify-between md:justify-end">
+            <label className="flex items-center gap-2 text-xs font-telemetry cursor-pointer select-none text-neutral-300 shrink-0">
               <input
                 type="checkbox"
                 checked={vegOnly}
@@ -113,14 +113,14 @@ export const DigitalMenu: React.FC<DigitalMenuProps> = ({ onReserveTable }) => {
               <span className="font-semibold">Pure Veg Only</span>
             </label>
 
-            <div className="relative">
+            <div className="relative flex-1 sm:flex-initial min-w-[160px]">
               <Search className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Search food & drinks..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-9 pr-3 py-1.5 text-xs bg-[#15151E] text-white border border-white/15 rounded-lg focus:outline-none focus:border-[#E10600] w-48 sm:w-56"
+                className="pl-9 pr-3 py-1.5 text-xs bg-[#15151E] text-white border border-white/15 rounded-lg focus:outline-none focus:border-[#E10600] w-full sm:w-56"
               />
             </div>
           </div>

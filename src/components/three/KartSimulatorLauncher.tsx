@@ -112,7 +112,7 @@ export const KartSimulatorLauncher: React.FC<KartSimulatorLauncherProps> = ({
       </div>
 
       {/* Zero-GPU Lightweight F1 Pit Bay Static Preview */}
-      <div className="relative w-full h-[540px] sm:h-[640px] bg-[#0B0B0F] racing-grid-bg flex items-center">
+      <div className="relative w-full min-h-[460px] py-10 sm:py-12 lg:py-0 lg:h-[640px] bg-[#0B0B0F] racing-grid-bg flex items-center">
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
@@ -140,34 +140,34 @@ export const KartSimulatorLauncher: React.FC<KartSimulatorLauncherProps> = ({
               across Daylight, Sunset, and Floodlit Night GP modes.
             </p>
 
-            <div className="grid grid-cols-3 gap-3 font-telemetry text-xs max-w-lg">
-              <div className="bg-[#15151E] border border-white/10 p-3 rounded">
+            <div className="grid grid-cols-3 gap-2 sm:gap-3 font-telemetry text-[11px] sm:text-xs max-w-lg">
+              <div className="bg-[#15151E] border border-white/10 p-2.5 sm:p-3 rounded">
                 <Trophy className="w-4 h-4 text-[#E10600] mb-1" />
                 <span className="block font-bold text-white uppercase">Grand Prix AI</span>
-                <span className="text-[11px] text-neutral-400">6-Kart Grid Start</span>
+                <span className="text-[10px] sm:text-[11px] text-neutral-400">6-Kart Grid</span>
               </div>
-              <div className="bg-[#15151E] border border-white/10 p-3 rounded">
+              <div className="bg-[#15151E] border border-white/10 p-2.5 sm:p-3 rounded">
                 <Timer className="w-4 h-4 text-[#E10600] mb-1" />
                 <span className="block font-bold text-white uppercase">Ghost Attack</span>
-                <span className="text-[11px] text-neutral-400">Live Sector Delta</span>
+                <span className="text-[10px] sm:text-[11px] text-neutral-400">Sector Delta</span>
               </div>
-              <div className="bg-[#15151E] border border-white/10 p-3 rounded">
+              <div className="bg-[#15151E] border border-white/10 p-2.5 sm:p-3 rounded">
                 <Gauge className="w-4 h-4 text-[#E10600] mb-1" />
                 <span className="block font-bold text-white uppercase">120Hz Physics</span>
-                <span className="text-[11px] text-neutral-400">WASD / Touch / Pad</span>
+                <span className="text-[10px] sm:text-[11px] text-neutral-400">Touch &amp; Keys</span>
               </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
                 onClick={() => setIsLaunched(true)}
-                className="px-7 py-4 bg-[#E10600] hover:bg-[#b80500] text-white font-display text-lg font-black italic uppercase tracking-wider rounded transition-colors flex items-center gap-2.5 cursor-pointer shadow-[0_10px_30px_rgba(225,6,0,0.35)]"
+                className="w-full sm:w-auto justify-center px-6 sm:px-7 py-3.5 sm:py-4 bg-[#E10600] hover:bg-[#b80500] text-white font-display text-base sm:text-lg font-black italic uppercase tracking-wider rounded transition-colors flex items-center gap-2.5 cursor-pointer shadow-[0_10px_30px_rgba(225,6,0,0.35)]"
               >
                 <Play className="w-5 h-5 fill-white" />
                 <span>START 3D RACING GAME</span>
               </button>
 
-              <div className="flex items-center gap-2 text-xs font-telemetry text-neutral-400 px-3">
+              <div className="flex items-center gap-2 text-xs font-telemetry text-neutral-400 px-1 sm:px-3">
                 <Gamepad2 className="w-4 h-4 text-[#E10600]" />
                 <span>Loads WebGL only when launched</span>
               </div>

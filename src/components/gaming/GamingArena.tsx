@@ -38,9 +38,9 @@ export const GamingArena: React.FC<GamingArenaProps> = ({ onOpenBooking }) => {
         {/* 3-Part F1 Bento Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Main Showcase: Championship Snooker (8 cols) */}
-          <div className="lg:col-span-8 bg-[#0B0B0F] f1-card-frame p-6 sm:p-8 flex flex-col justify-between">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-xs font-telemetry">
+          <div className="lg:col-span-8 bg-[#0B0B0F] f1-card-frame p-4 sm:p-8 flex flex-col justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-telemetry">
                 <span className="bg-[#E10600] text-white px-2.5 py-0.5 rounded-sm font-bold uppercase">
                   CHAMPIONSHIP SNOOKER
                 </span>
@@ -56,23 +56,23 @@ export const GamingArena: React.FC<GamingArenaProps> = ({ onOpenBooking }) => {
               </button>
             </div>
 
-            <div className="relative my-6 rounded-xl overflow-hidden border border-white/10">
+            <div className="relative my-5 sm:my-6 rounded-xl overflow-hidden border border-white/10">
               <img
                 src="/src/assets/images/gaming_snooker_arena_1796279913054.jpg"
                 alt="Championship snooker table at Kart 2 Café Bengaluru"
                 loading="lazy"
                 decoding="async"
                 referrerPolicy="no-referrer"
-                className="w-full h-[320px] sm:h-[380px] object-cover"
+                className="w-full h-[240px] sm:h-[380px] object-cover"
               />
 
               <div
-                className={`absolute bottom-16 left-24 w-5 h-5 rounded-full bg-white shadow-lg border border-neutral-400 transition-all duration-700 ${
-                  ballStruck ? 'translate-x-48 -translate-y-20 scale-90' : 'translate-x-0 translate-y-0'
+                className={`absolute bottom-[20%] left-[18%] w-5 h-5 rounded-full bg-white shadow-lg border border-neutral-400 transition-all duration-700 ${
+                  ballStruck ? 'translate-x-28 sm:translate-x-48 -translate-y-12 sm:-translate-y-20 scale-90' : 'translate-x-0 translate-y-0'
                 }`}
               />
               <div
-                className={`absolute top-28 right-32 flex gap-1 transition-all duration-700 ${
+                className={`absolute top-[28%] right-[22%] flex gap-1 transition-all duration-700 ${
                   ballStruck ? 'scale-110 opacity-90' : 'scale-100'
                 }`}
               >

@@ -44,14 +44,14 @@ export const KartShowroom: React.FC<KartShowroomProps> = ({
           </div>
 
           {/* F1 Fleet Switcher */}
-          <div className="mt-6 md:mt-0 flex items-center p-1 bg-[#15151E] rounded-lg border border-white/15">
+          <div className="mt-6 md:mt-0 w-full md:w-auto grid grid-cols-3 sm:inline-flex items-center p-1 bg-[#15151E] rounded-lg border border-white/15 gap-1 sm:gap-0">
             {KARTS_DATA.map((k) => {
               const isSelected = k.id === activeKartId;
               return (
                 <button
                   key={k.id}
                   onClick={() => handleKartSwitch(k.id)}
-                  className={`px-4 py-2 text-xs sm:text-sm font-bold uppercase tracking-wider rounded transition-all cursor-pointer whitespace-nowrap ${
+                  className={`px-2 sm:px-4 py-2 text-[11px] sm:text-sm font-bold uppercase tracking-wider rounded transition-all cursor-pointer text-center truncate ${
                     isSelected
                       ? 'bg-[#E10600] text-white'
                       : 'text-neutral-300 hover:text-white'
@@ -67,14 +67,14 @@ export const KartShowroom: React.FC<KartShowroomProps> = ({
         {/* Showroom Interactive Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Left Visual Paddock */}
-          <div className="lg:col-span-8 flex flex-col justify-between bg-[#15151E] f1-card-frame overflow-hidden relative min-h-[480px] p-6">
-            <div className="relative z-10 flex items-center justify-between">
-              <div className="flex items-center gap-3 font-telemetry text-xs">
+          <div className="lg:col-span-8 flex flex-col justify-between bg-[#15151E] f1-card-frame overflow-hidden relative min-h-[360px] sm:min-h-[480px] p-4 sm:p-6">
+            <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3 font-telemetry text-[11px] sm:text-xs">
                 <span className="bg-[#E10600] text-white px-2.5 py-0.5 font-bold uppercase tracking-wider rounded-sm">
                   {kart.categoryTag}
                 </span>
                 <span className="text-neutral-300">ENGINE: {kart.engineOutput}</span>
-                <span className="text-neutral-600">·</span>
+                <span className="text-neutral-600 hidden sm:inline">·</span>
                 <span className="text-neutral-300">{kart.capacity}</span>
               </div>
 
@@ -95,7 +95,7 @@ export const KartShowroom: React.FC<KartShowroomProps> = ({
                 loading="lazy"
                 decoding="async"
                 referrerPolicy="no-referrer"
-                className="max-h-[360px] w-full object-contain transition-all duration-300 rounded-lg"
+                className="max-h-[240px] sm:max-h-[360px] w-full object-contain transition-all duration-300 rounded-lg"
                 style={{
                   transform:
                     activeAngleIndex === 1
@@ -157,16 +157,16 @@ export const KartShowroom: React.FC<KartShowroomProps> = ({
               )}
             </div>
 
-            <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-white/10 text-xs font-telemetry text-neutral-400">
-              <div className="flex items-center gap-2">
+            <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10 text-xs font-telemetry text-neutral-400">
+              <div className="flex flex-wrap items-center gap-2">
                 <RotateCw className="w-4 h-4 text-[#E10600]" />
                 <span>VIEW:</span>
-                <div className="flex items-center gap-1">
+                <div className="flex flex-wrap items-center gap-1">
                   {angles.map((ang, idx) => (
                     <button
                       key={ang}
                       onClick={() => setActiveAngleIndex(idx)}
-                      className={`px-2.5 py-1 rounded transition-colors cursor-pointer ${
+                      className={`px-2 sm:px-2.5 py-1 rounded transition-colors cursor-pointer ${
                         activeAngleIndex === idx
                           ? 'bg-white text-[#15151E] font-bold'
                           : 'text-neutral-400 hover:text-white'

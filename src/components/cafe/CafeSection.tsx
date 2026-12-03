@@ -42,7 +42,7 @@ export const CafeSection: React.FC<CafeSectionProps> = ({
                 loading="lazy"
                 decoding="async"
                 referrerPolicy="no-referrer"
-                className="w-full h-[440px] object-cover group-hover:scale-103 transition-transform duration-500"
+                className="w-full h-[280px] sm:h-[440px] object-cover group-hover:scale-103 transition-transform duration-500"
               />
 
               <div className="absolute top-4 left-4 bg-[#E10600] px-3 py-1.5 rounded-sm font-telemetry text-xs font-bold text-white flex items-center gap-2">

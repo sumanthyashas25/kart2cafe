@@ -1697,8 +1697,8 @@ export const Interactive3DKartRide: React.FC<Interactive3DKartRideProps> = ({
         style={{ touchAction: inTrackPlay ? 'none' : 'auto' }}
         className={
           isFullscreen
-            ? 'fixed inset-0 z-50 w-screen h-screen bg-[#0B0B0F]'
-            : 'relative w-full h-[590px] sm:h-[690px] bg-[#0B0B0F]'
+            ? 'fixed inset-0 z-50 w-screen h-dvh bg-[#0B0B0F]'
+            : 'relative w-full h-[max(350px,min(78dvh,620px))] sm:h-[690px] bg-[#0B0B0F]'
         }
       >
         {showDevPerf && (

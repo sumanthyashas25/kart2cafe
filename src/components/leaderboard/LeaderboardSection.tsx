@@ -31,7 +31,7 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({ onOpenBo
             </h2>
           </div>
 
-          <div className="mt-4 md:mt-0 flex items-center p-1 bg-[#0B0B0F] rounded-lg border border-white/15">
+          <div className="mt-4 md:mt-0 w-full md:w-auto flex flex-wrap sm:inline-flex items-center p-1 bg-[#0B0B0F] rounded-lg border border-white/15 gap-1">
             {([
               { id: 'all', label: 'All Karts' },
               { id: 'raptor', label: 'Raptor (7 BHP)' },
@@ -41,7 +41,7 @@ export const LeaderboardSection: React.FC<LeaderboardSectionProps> = ({ onOpenBo
               <button
                 key={tab.id}
                 onClick={() => setCategoryFilter(tab.id)}
-                className={`px-3 py-1.5 text-xs font-bold uppercase tracking-wider rounded transition-colors cursor-pointer whitespace-nowrap ${
+                className={`px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider rounded transition-colors cursor-pointer whitespace-nowrap ${
                   categoryFilter === tab.id
                     ? 'bg-[#E10600] text-white'
                     : 'text-neutral-300 hover:text-white'

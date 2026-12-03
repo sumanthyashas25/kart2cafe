@@ -159,7 +159,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0B0B0F] text-white flex flex-col selection:bg-[#E10600] selection:text-white relative">
+    <div className="min-h-screen bg-[#0B0B0F] text-white flex flex-col selection:bg-[#E10600] selection:text-white relative overflow-x-hidden">
       {showPreloader && (
         <StartingLightsPreloader
           onComplete={(interacted) => {

@@ -47,8 +47,8 @@ export const TableReservationModal: React.FC<TableReservationModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 overflow-y-auto">
-      <div className="bg-white text-[#15151E] f1-card-frame max-w-lg w-full p-6 sm:p-8 shadow-2xl relative my-8">
+    <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center bg-black/80 p-3 sm:p-4 overflow-y-auto">
+      <div className="bg-white text-[#15151E] f1-card-frame max-w-lg w-full p-5 sm:p-8 shadow-2xl relative my-4 sm:my-8">
         <button
           onClick={onClose}
           className="absolute top-5 right-5 text-neutral-400 hover:text-neutral-800 p-1 rounded-lg hover:bg-neutral-100 transition-colors cursor-pointer"
@@ -103,7 +103,7 @@ export const TableReservationModal: React.FC<TableReservationModalProps> = ({
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-2">
               <div>
                 <label className="text-xs font-telemetry uppercase text-neutral-600 block mb-1">
                   Date

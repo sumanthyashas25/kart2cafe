@@ -102,8 +102,8 @@ export const RaceBookingModal: React.FC<RaceBookingModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 overflow-y-auto">
-      <div className="bg-white text-[#15151E] f1-card-frame max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative my-8">
+    <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center bg-black/80 p-3 sm:p-4 overflow-y-auto">
+      <div className="bg-white text-[#15151E] f1-card-frame max-w-2xl w-full p-5 sm:p-8 shadow-2xl relative my-4 sm:my-8">
         {/* Close Button */}
         <button
           onClick={onClose}

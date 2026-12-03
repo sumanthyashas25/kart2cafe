@@ -124,20 +124,20 @@ export const GameMenuOverlay: React.FC<GameMenuOverlayProps> = ({
   // 1. MAIN MENU OVERLAY (Left navigation rail over live 3D garage bay with kart framed on right 55%)
   if (screenState === 'menu') {
     return (
-      <div className="absolute inset-0 z-20 flex flex-col justify-between p-5 sm:p-8 pointer-events-none">
+      <div className="absolute inset-0 z-20 flex flex-col justify-between gap-3 p-3.5 sm:p-8 pointer-events-auto overflow-y-auto">
         {/* Top Row: Brand Crest + Fullscreen */}
-        <div className="flex items-center justify-between pointer-events-auto">
-          <div className="flex items-center gap-3">
+        <div className="flex items-center justify-between gap-2 shrink-0">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             <img
               src="/assets/aistudio/image_26688276.png"
               alt="Kart 2 Café Emblem"
-              className="w-10 h-10 object-contain"
+              className="w-8 h-8 sm:w-10 sm:h-10 object-contain shrink-0"
             />
             <div>
-              <span className="font-telemetry text-[10px] font-bold uppercase tracking-[0.22em] text-[#E10600] block">
+              <span className="font-telemetry text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.22em] text-[#E10600] block">
                 BENGALURU 500M CIRCUIT
               </span>
-              <h2 className="font-display text-xl sm:text-2xl font-black italic uppercase tracking-tight text-white">
+              <h2 className="font-display text-lg sm:text-2xl font-black italic uppercase tracking-tight text-white">
                 KART 2 CAFÉ · <span className="text-[#E10600]">VIRTUAL GP</span>
               </h2>
             </div>
@@ -145,15 +145,15 @@ export const GameMenuOverlay: React.FC<GameMenuOverlayProps> = ({
 
           <button
             onClick={onToggleFullscreen}
-            className="px-3 py-2 bg-[#141620] hover:bg-[#1f2230] border border-white/15 text-xs font-telemetry font-bold uppercase tracking-wider text-white rounded flex items-center gap-1.5 cursor-pointer"
+            className="px-2.5 py-1.5 sm:px-3 sm:py-2 bg-[#141620] hover:bg-[#1f2230] border border-white/15 text-[11px] sm:text-xs font-telemetry font-bold uppercase tracking-wider text-white rounded flex items-center gap-1.5 cursor-pointer shrink-0"
           >
             {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
-            <span>{isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}</span>
+            <span className="hidden sm:inline">{isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}</span>
           </button>
         </div>
 
         {/* Left Motorsport Menu Column (Leaves Right 55-60% open for 3D Garage Kart!) */}
-        <div className="w-full max-w-[330px] my-auto pointer-events-auto space-y-1.5">
+        <div className="w-full max-w-[330px] my-auto space-y-1.5">
           {[
             {
               label: 'Start Race',
@@ -251,18 +251,18 @@ export const GameMenuOverlay: React.FC<GameMenuOverlayProps> = ({
         </div>
 
         {/* Bottom Active Garage Spec Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pointer-events-auto">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 shrink-0">
           <div
-            className="px-4 py-2 rounded border border-white/15 font-telemetry text-xs flex items-center gap-4"
+            className="px-3 py-2 sm:px-4 rounded border border-white/15 font-telemetry text-xs flex items-center gap-3 sm:gap-4"
             style={{ backgroundColor: 'rgba(11, 12, 16, 0.90)' }}
           >
             <div>
-              <span className="text-[10px] text-neutral-400 uppercase block">PIT BAY 01</span>
+              <span className="text-[9px] sm:text-[10px] text-neutral-400 uppercase block">PIT BAY 01</span>
               <span className="font-bold text-white uppercase">{activeKart.name}</span>
             </div>
             <div className="h-6 w-[1px] bg-white/15" />
             <div>
-              <span className="text-[10px] text-neutral-400 uppercase block">ENGINE</span>
+              <span className="text-[9px] sm:text-[10px] text-neutral-400 uppercase block">ENGINE</span>
               <span className="font-bold text-[#E10600]">{activeKart.verifiedSpecs.engineOutput}</span>
             </div>
             <div className="h-6 w-[1px] bg-white/15 hidden sm:block" />
@@ -274,10 +274,10 @@ export const GameMenuOverlay: React.FC<GameMenuOverlayProps> = ({
 
           <button
             onClick={() => onLaunchSession('autopilot')}
-            className="px-3.5 py-2 bg-[#141620] hover:bg-[#1e2130] border border-white/15 text-[11px] font-telemetry font-bold uppercase tracking-wider text-neutral-300 rounded flex items-center gap-1.5 cursor-pointer"
+            className="px-3 py-2 sm:px-3.5 bg-[#141620] hover:bg-[#1e2130] border border-white/15 text-[10px] sm:text-[11px] font-telemetry font-bold uppercase tracking-wider text-neutral-300 rounded flex items-center gap-1.5 cursor-pointer"
           >
             <Play className="w-3.5 h-3.5 text-[#E10600]" />
-            <span>Broadcast Autopilot Preview</span>
+            <span>Autopilot Preview</span>
           </button>
         </div>
       </div>
@@ -290,10 +290,10 @@ export const GameMenuOverlay: React.FC<GameMenuOverlayProps> = ({
     let lastX = 0;
 
     return (
-      <div className="absolute inset-0 z-20 flex flex-col justify-between p-4 sm:p-7 pointer-events-none">
+      <div className="absolute inset-0 z-20 flex flex-col justify-between gap-3 p-3.5 sm:p-7 pointer-events-auto overflow-y-auto">
         {/* Interactive Drag Zone behind UI panels */}
         <div
-          className="absolute inset-0 pointer-events-auto cursor-grab active:cursor-grabbing"
+          className="fixed sm:absolute inset-0 pointer-events-auto cursor-grab active:cursor-grabbing touch-none"
           onPointerDown={(e) => {
             dragging = true;
             lastX = e.clientX;
@@ -307,6 +307,9 @@ export const GameMenuOverlay: React.FC<GameMenuOverlayProps> = ({
           onPointerUp={() => {
             dragging = false;
           }}
+          onPointerCancel={() => {
+            dragging = false;
+          }}
           onPointerLeave={() => {
             dragging = false;
           }}
@@ -316,20 +319,21 @@ export const GameMenuOverlay: React.FC<GameMenuOverlayProps> = ({
         />
 
         {/* Top Bar */}
-        <div className="relative z-10 flex items-center justify-between pointer-events-auto">
+        <div className="relative z-10 flex items-center justify-between gap-2 pointer-events-auto shrink-0">
           <button
             onClick={() => onNavigateScreen('menu')}
-            className="px-3.5 py-2 bg-[#11131a] hover:bg-[#1b1e29] border border-white/15 text-xs font-telemetry font-bold uppercase rounded flex items-center gap-1.5 cursor-pointer"
+            className="px-3 py-1.5 sm:px-3.5 sm:py-2 bg-[#11131a] hover:bg-[#1b1e29] border border-white/15 text-xs font-telemetry font-bold uppercase rounded flex items-center gap-1.5 cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4 text-[#E10600]" />
             <span>Back to Pit Menu</span>
           </button>
 
           <div
-            className="px-4 py-1.5 rounded border border-white/15 font-telemetry text-[11px] text-neutral-300 uppercase"
+            className="px-3 py-1.5 rounded border border-white/15 font-telemetry text-[10px] sm:text-[11px] text-neutral-300 uppercase"
             style={{ backgroundColor: 'rgba(11, 12, 16, 0.90)' }}
           >
-            Drag anywhere to inspect 360° · Scroll to zoom
+            <span className="sm:hidden">Drag to spin 360°</span>
+            <span className="hidden sm:inline">Drag anywhere to inspect 360° · Scroll to zoom</span>
           </div>
         </div>
 
@@ -407,24 +411,24 @@ export const GameMenuOverlay: React.FC<GameMenuOverlayProps> = ({
             className="lg:col-span-7 p-4 sm:p-5 rounded border border-white/15 pointer-events-auto space-y-4"
             style={{ backgroundColor: 'rgba(11, 12, 16, 0.92)' }}
           >
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
               {KART_PROFILES.map((kp) => (
                 <button
                   key={kp.id}
                   onClick={() => onSelectKart(kp.id)}
-                  className={`p-3 rounded border text-left cursor-pointer transition-colors ${
+                  className={`p-2 sm:p-3 rounded border text-left cursor-pointer transition-colors ${
                     selectedKart === kp.id
                       ? 'bg-[#E10600] border-[#E10600] text-white'
                       : 'bg-[#161822] border-white/15 text-neutral-200 hover:border-white/40'
                   }`}
                 >
-                  <span className="font-display text-sm font-black italic uppercase block">{kp.name}</span>
-                  <span className="font-telemetry text-[10px] opacity-85">{kp.verifiedSpecs.engineOutput}</span>
+                  <span className="font-display text-xs sm:text-sm font-black italic uppercase block leading-tight">{kp.name}</span>
+                  <span className="font-telemetry text-[9px] sm:text-[10px] opacity-85">{kp.verifiedSpecs.engineOutput}</span>
                 </button>
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-4 font-telemetry text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 font-telemetry text-xs">
               <div>
                 <span className="text-[10px] text-neutral-400 uppercase block mb-1.5">LIVERY</span>
                 <div className="flex items-center gap-2">
@@ -444,7 +448,7 @@ export const GameMenuOverlay: React.FC<GameMenuOverlayProps> = ({
 
               <div>
                 <span className="text-[10px] text-neutral-400 uppercase block mb-1.5">RACE NUMBER</span>
-                <div className="flex items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   {KART_NUMBERS.map((num) => (
                     <button
                       key={num}
@@ -463,9 +467,9 @@ export const GameMenuOverlay: React.FC<GameMenuOverlayProps> = ({
 
               <button
                 onClick={() => onNavigateScreen('race_setup')}
-                className="px-5 py-3 bg-[#E10600] hover:bg-[#b80500] text-white font-bold uppercase tracking-wider rounded cursor-pointer ml-auto"
+                className="w-full sm:w-auto px-5 py-3 bg-[#E10600] hover:bg-[#b80500] text-white font-bold uppercase tracking-wider rounded cursor-pointer sm:ml-auto"
               >
-                Confirm & Setup Race
+                Confirm &amp; Setup Race
               </button>
             </div>
           </div>
@@ -477,21 +481,21 @@ export const GameMenuOverlay: React.FC<GameMenuOverlayProps> = ({
   // 3. MODAL SCREENS (race_setup, how_to_play, settings, leaderboard)
   return (
     <div
-      className="absolute inset-0 z-20 flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+      className="absolute inset-0 z-20 flex items-start sm:items-center justify-center p-3 sm:p-6 overflow-y-auto"
       style={{ backgroundColor: 'rgba(8, 9, 13, 0.90)' }}
     >
       <div className="w-full max-w-4xl bg-[#11131a] border border-white/15 rounded overflow-hidden shadow-2xl my-auto">
         {/* Top Navigation Header */}
-        <div className="px-6 py-4 bg-[#171923] border-b border-white/10 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+        <div className="px-4 sm:px-6 py-3 sm:py-4 bg-[#171923] border-b border-white/10 flex items-center justify-between">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             <button
               onClick={() => onNavigateScreen('menu')}
-              className="px-3 py-1.5 bg-[#0c0d12] hover:bg-[#1f2230] border border-white/15 text-xs font-telemetry font-bold uppercase rounded flex items-center gap-1.5 cursor-pointer"
+              className="px-2.5 py-1.5 sm:px-3 bg-[#0c0d12] hover:bg-[#1f2230] border border-white/15 text-xs font-telemetry font-bold uppercase rounded flex items-center gap-1.5 cursor-pointer shrink-0"
             >
               <ArrowLeft className="w-3.5 h-3.5 text-[#E10600]" />
               <span>Menu</span>
             </button>
-            <h3 className="font-display text-xl sm:text-2xl font-black italic uppercase text-white">
+            <h3 className="font-display text-lg sm:text-2xl font-black italic uppercase text-white leading-tight">
               {screenState === 'race_setup'
                 ? 'RACE SETUP'
                 : screenState === 'how_to_play'
@@ -504,10 +508,10 @@ export const GameMenuOverlay: React.FC<GameMenuOverlayProps> = ({
         </div>
 
         {/* Screen Body */}
-        <div className="p-6 max-h-[72vh] overflow-y-auto space-y-6">
+        <div className="p-4 sm:p-6 max-h-[76dvh] overflow-y-auto space-y-5 sm:space-y-6">
           {screenState === 'race_setup' && (
             <>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 font-telemetry text-xs">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 font-telemetry text-xs">
                 {/* Mode */}
                 <div className="space-y-2">
                   <span className="text-neutral-400 uppercase font-bold block">SESSION MODE</span>
@@ -523,7 +527,7 @@ export const GameMenuOverlay: React.FC<GameMenuOverlayProps> = ({
                       <button
                         key={m.id}
                         onClick={() => onChangeSetupMode(m.id)}
-                        className={`p-3 rounded border text-left font-bold uppercase cursor-pointer ${
+                        className={`p-2.5 sm:p-3 rounded border text-left font-bold uppercase cursor-pointer ${
                           setupMode === m.id
                             ? 'bg-[#E10600] border-[#E10600] text-white'
                             : 'bg-[#161822] border-white/15 text-neutral-300'
@@ -549,7 +553,7 @@ export const GameMenuOverlay: React.FC<GameMenuOverlayProps> = ({
                       <button
                         key={id}
                         onClick={() => onChangeTimeOfDay(id)}
-                        className={`p-3 rounded border font-bold uppercase flex flex-col items-center gap-1 cursor-pointer ${
+                        className={`p-2.5 sm:p-3 rounded border font-bold uppercase flex flex-col items-center gap-1 cursor-pointer ${
                           setupTimeOfDay === id
                             ? 'bg-white text-[#0B0B0F] border-white'
                             : 'bg-[#161822] border-white/15 text-neutral-300'
@@ -585,12 +589,12 @@ export const GameMenuOverlay: React.FC<GameMenuOverlayProps> = ({
                 {/* Race Laps & Handling Assist */}
                 <div className="space-y-2">
                   <span className="text-neutral-400 uppercase font-bold block">RACE DISTANCE & HANDLING</span>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     {[3, 5, 10].map((laps) => (
                       <button
                         key={laps}
                         onClick={() => onChangeTotalLaps(laps)}
-                        className={`flex-1 py-2.5 rounded border font-bold uppercase cursor-pointer ${
+                        className={`flex-1 min-w-[70px] py-2.5 rounded border font-bold uppercase cursor-pointer ${
                           setupTotalLaps === laps
                             ? 'bg-white text-[#0B0B0F] border-white'
                             : 'bg-[#161822] border-white/15 text-neutral-300'
@@ -615,16 +619,16 @@ export const GameMenuOverlay: React.FC<GameMenuOverlayProps> = ({
                 </div>
               </div>
 
-              <div className="flex items-center justify-between pt-4 border-t border-white/10">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 pt-4 border-t border-white/10">
                 <button
                   onClick={() => onNavigateScreen('kart_select')}
-                  className="px-4 py-2.5 bg-[#161822] hover:bg-[#1f2230] border border-white/15 font-telemetry text-xs font-bold uppercase rounded text-neutral-200 cursor-pointer"
+                  className="px-3.5 py-2.5 bg-[#161822] hover:bg-[#1f2230] border border-white/15 font-telemetry text-xs font-bold uppercase rounded text-neutral-200 cursor-pointer"
                 >
                   Change Kart ({activeKart.name})
                 </button>
                 <button
                   onClick={() => onLaunchSession(setupMode)}
-                  className="px-6 py-3 bg-[#E10600] hover:bg-[#b80500] font-telemetry text-xs font-bold uppercase tracking-wider rounded text-white flex items-center gap-2 cursor-pointer"
+                  className="px-5 py-3 bg-[#E10600] hover:bg-[#b80500] font-telemetry text-xs font-bold uppercase tracking-wider rounded text-white flex items-center gap-2 cursor-pointer ml-auto"
                 >
                   <Play className="w-4 h-4" />
                   <span>Go To Starting Grid</span>
