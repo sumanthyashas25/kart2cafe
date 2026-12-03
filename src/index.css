@@ -1,0 +1,125 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --color-f1-red: #E10600;
+    --color-f1-red-dark: #B00000;
+    --color-f1-carbon: #15151E;
+    --color-f1-obsidian: #0B0B0F;
+    --color-f1-surface: #1F1F2B;
+    --color-f1-border: #2D2D3A;
+    --color-f1-white: #FFFFFF;
+    --color-f1-muted: #94949E;
+  }
+
+  body {
+    font-family: 'Titillium Web', system-ui, -apple-system, sans-serif;
+    background-color: #0B0B0F;
+    color: #FFFFFF;
+  }
+
+  h1, h2, h3, .font-racing {
+    font-family: 'Titillium Web', 'Barlow Condensed', sans-serif;
+  }
+}
+
+.font-display {
+  font-family: 'Barlow Condensed', 'Titillium Web', sans-serif;
+}
+
+.font-telemetry {
+  font-family: 'Rajdhani', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* F1-style signature corner frame border (top + right thick border with rounded-tr) */
+.f1-card-frame {
+  border-top: 3px solid #E10600;
+  border-right: 3px solid #E10600;
+  border-top-right-radius: 18px;
+}
+
+.f1-card-frame-dark {
+  border-top: 2px solid #2D2D3A;
+  border-right: 2px solid #2D2D3A;
+  border-top-right-radius: 18px;
+  transition: border-color 0.2s ease;
+}
+
+.f1-card-frame-dark:hover {
+  border-color: #E10600;
+}
+
+/* F1-style diagonal dark stripes for header & section dividers (matching reference) */
+.f1-diagonal-stripes {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    rgba(255, 255, 255, 0.04) 0px,
+    rgba(255, 255, 255, 0.04) 24px,
+    transparent 24px,
+    transparent 54px
+  );
+}
+
+.f1-red-stripes {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    rgba(225, 6, 0, 0.14) 0px,
+    rgba(225, 6, 0, 0.14) 16px,
+    transparent 16px,
+    transparent 36px
+  );
+}
+
+.racing-kerb-pattern {
+  background: repeating-linear-gradient(
+    -45deg,
+    #E10600,
+    #E10600 18px,
+    #FFFFFF 18px,
+    #FFFFFF 36px
+  );
+}
+
+.racing-grid-bg {
+  background-size: 36px 36px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+}
+
+/* Custom F1 Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0B0F;
+}
+::-webkit-scrollbar-thumb {
+  background: #E10600;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B00000;
+}
+
+@keyframes k2c-speed-wipe {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.k2c-speed-wipe {
+  animation: k2c-speed-wipe 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k2c-speed-wipe,
+  .animate-bounce {
+    animation: none !important;
+  }
+}

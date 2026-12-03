@@ -1,0 +1,6 @@
+{
+  "name": "KART 2 CAFÉ — Race. Refuel. Repeat.",
+  "description": "Bengaluru's premier motorsport entertainment destination combining go-karting, indoor gaming, café dining and social gatherings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
